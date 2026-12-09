@@ -8,7 +8,8 @@
 - 가이드 그림의 문구와 특별판 이름·규칙: 앱 문구(apps/tessera/godot/locales/<로케일>.json)
 - 첫 화면의 판 화면: 로케일별 스토어 스크린샷(apps/tessera/fastlane/screenshots/<로케일>/69_02.png)
 - 바탕 무늬: App Store 헤더 그림(apps/tessera/fastlane/creative/header.png)의 양끝 무늬 띠
-- 영상: Play 미리보기 영상 링크(apps/tessera/fastlane/metadata/android/en-US/video.txt)
+- 영상: 출시 쇼츠 링크(apps/tessera/fastlane/creative/launch/youtube.txt, kgbvsfbi/firstComMono#3500). 썸네일은 옛 Play 미리보기
+  영상에서 뽑은 그림 그대로다 — 링크만 바꿨다
 스토어와 앱에 없는 짧은 이름표(LABELS)만 여기서 정한다.
 
 결과는 tessera/index.html(영어), tessera/<lang>/index.html, tessera/style.css, tessera/img/다. 손으로 고치지 말고 이 스크립트를 고쳐
@@ -69,8 +70,8 @@ LABELS = {
 IOS = "https://apps.apple.com/app/id6821070961"
 ANDROID = "https://play.google.com/store/apps/details?id=com.firstcom.tessera"
 MAIL = "firstcomstudio@gmail.com"
-VIDEO = open(os.path.join(FL, "metadata/android/en-US/video.txt")).read().strip()
-VID = re.search(r"v=([\w-]+)", VIDEO).group(1)
+VIDEO = open(os.path.join(FL, "creative/launch/youtube.txt")).read().strip()
+VID = re.search(r"(?:v=|shorts/)([\w-]+)", VIDEO).group(1)
 
 esc = html.escape
 
