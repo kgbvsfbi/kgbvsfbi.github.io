@@ -14,7 +14,7 @@
   var IOS = "https://apps.apple.com/app/id6821070961";
   var ANDROID = "https://play.google.com/store/apps/details?id=com.firstcom.tessera";
   // App Store Connect → 앱 분석 → 캠페인 링크 생성기의 pt 값(계정 하나에 하나).
-  var PT = "";
+  var PT = "128888997";
 
   var m = /[?&]c=([^&#]*)/.exec(location.search);
   var raw = "";
