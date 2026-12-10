@@ -10,7 +10,7 @@
 //    분석에만 남는다). 채널이 없으면 앱에서 나간 공유 링크라 `share`다. 언어 페이지로 옮겨도 쿼리를 그대로 들고 간다.
 //    iOS 캠페인은 공급자 토큰 pt가 있어야 잡힌다 — PT가 비어 있는 동안은 iOS 링크에 캠페인을 붙이지 않는다.
 (function () {
-  var LIVE = false;
+  var LIVE = true;
   var IOS = "https://apps.apple.com/app/id6821070961";
   var ANDROID = "https://play.google.com/store/apps/details?id=com.firstcom.tessera";
   // App Store Connect → 앱 분석 → 캠페인 링크 생성기의 pt 값(계정 하나에 하나).
