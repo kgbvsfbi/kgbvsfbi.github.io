@@ -40,7 +40,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagStores);
   else tagStores();
   // 언어 페이지 목록 — 앱 로케일과 같다(Platform.SHARE_PAGES). 영어는 tessera/get/ 그 자체다.
-  var PAGES = ["ar", "de", "es", "fr", "he", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-Hans", "zh-Hant"];
+  var PAGES = ["ar", "de", "es", "fr", "he", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "sv", "th", "tr", "vi", "zh-Hans", "zh-Hant"];
   var ROOT = "/tessera/get/";
 
   if (LIVE) {
