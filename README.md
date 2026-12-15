@@ -17,8 +17,8 @@ shutterstorm/index.html # Shutterstorm 앱 페이지 (support_url · marketing_u
 shutterstorm/privacy.html # Shutterstorm 개인정보 처리방침 (privacy_url)
 hailstorm/               # 옛 주소 — 두 페이지 모두 shutterstorm/으로 넘긴다(스토어에 걸린 옛 링크용)
 tessera/index.html      # Tessera 앱 페이지, 영어 (support_url · marketing_url) — tessera/build.py가 뽑는다 (kgbvsfbi/firstComMono#3287)
-tessera/<lang>/         # 같은 페이지의 언어별 판 19개 — 목록은 앱 로케일. 문구·화면·색은 모노레포의 스토어 메타·앱 문구·palette.gd에서
-tessera/build.py        # 위 20개 페이지와 style.css·img/를 뽑는다: python3 tessera/build.py <모노레포 경로>
+tessera/<lang>/         # 같은 페이지의 언어별 판 20개 — 목록은 앱 로케일. 문구·화면·색은 모노레포의 스토어 메타·앱 문구·palette.gd에서
+tessera/build.py        # 위 21개 페이지와 style.css·img/를 뽑는다: python3 tessera/build.py <모노레포 경로>
 tessera/lang.js         # 영어 페이지에 처음 들어오면 브라우저 언어 페이지로 옮긴다, 발에서 고른 언어는 기억한다
 tessera/style.css       # 앱 페이지와 처리방침이 같이 쓰는 스타일 (build.py가 뽑는다)
 tessera/img/            # 언어별 판 화면(스토어 스크린샷), 헤더 그림의 무늬 띠, 영상 썸네일 (build.py가 뽑는다)

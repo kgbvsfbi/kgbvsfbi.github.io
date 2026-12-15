@@ -1,4 +1,4 @@
-"""Tessera 앱 페이지를 20개 언어로 뽑는다 (kgbvsfbi/firstComMono#3287).
+"""Tessera 앱 페이지를 21개 언어로 뽑는다 (kgbvsfbi/firstComMono#3287).
 
     python3 tessera/build.py <모노레포 경로>      # 기본값 ~/Coms/firstCom
 
@@ -33,14 +33,14 @@ FL = os.path.join(APP, "fastlane")
 SITE = "https://www.firstcomstudio.com"
 
 # 앱 로케일 → 페이지 경로·스토어 폴더·OG 로케일. 목록과 순서는 tessera/get/과 같다(앱 Platform.SHARE_PAGES).
-LANGS = ["en", "ar", "de", "es", "fr", "he", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "th", "tr", "vi", "zh-Hans", "zh-Hant"]
+LANGS = ["en", "ar", "de", "es", "fr", "he", "hi", "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "sv", "th", "tr", "vi", "zh-Hans", "zh-Hant"]
 STORE = {"en": "en-US", "de": "de-DE", "es": "es-ES", "fr": "fr-FR", "nl": "nl-NL", "ar": "ar-SA"}
 OG = {"en": "en_US", "ar": "ar_AR", "de": "de_DE", "es": "es_ES", "fr": "fr_FR", "he": "he_IL", "hi": "hi_IN", "id": "id_ID", "it": "it_IT",
-      "ja": "ja_JP", "ko": "ko_KR", "nl": "nl_NL", "pl": "pl_PL", "pt-BR": "pt_BR", "ru": "ru_RU", "th": "th_TH", "tr": "tr_TR", "vi": "vi_VN",
+      "ja": "ja_JP", "ko": "ko_KR", "nl": "nl_NL", "pl": "pl_PL", "pt-BR": "pt_BR", "ru": "ru_RU", "sv": "sv_SE", "th": "th_TH", "tr": "tr_TR", "vi": "vi_VN",
       "zh-Hans": "zh_CN", "zh-Hant": "zh_TW"}
 NATIVE = {"en": "English", "ar": "العربية", "de": "Deutsch", "es": "Español", "fr": "Français", "he": "עברית", "hi": "हिन्दी",
           "id": "Bahasa Indonesia", "it": "Italiano", "ja": "日本語", "ko": "한국어", "nl": "Nederlands", "pl": "Polski",
-          "pt-BR": "Português (Brasil)", "ru": "Русский", "th": "ไทย", "tr": "Türkçe", "vi": "Tiếng Việt", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"}
+          "pt-BR": "Português (Brasil)", "ru": "Русский", "sv": "Svenska", "th": "ไทย", "tr": "Türkçe", "vi": "Tiếng Việt", "zh-Hans": "简体中文", "zh-Hant": "繁體中文"}
 RTL = {"ar", "he"}
 
 # 스토어·앱 문구에 없는 이름표: 모드, 영상, 영상 단추, 앱의 다른 것, 문의, 처리방침
@@ -61,6 +61,7 @@ LABELS = {
     "pt-BR": ("Modos", "Vídeo", "Assistir no YouTube", "Também no app", "Contato", "Política de privacidade"),
     "ru": ("Режимы", "Видео", "Смотреть на YouTube", "Ещё в приложении", "Контакты", "Политика конфиденциальности"),
     "th": ("โหมด", "วิดีโอ", "ดูบน YouTube", "ในแอปยังมี", "ติดต่อ", "นโยบายความเป็นส่วนตัว"),
+    "sv": ("Lägen", "Video", "Se på YouTube", "Också i appen", "Kontakt", "Integritetspolicy"),
     "tr": ("Modlar", "Video", "YouTube’da izle", "Uygulamada ayrıca", "İletişim", "Gizlilik Politikası"),
     "vi": ("Chế độ", "Video", "Xem trên YouTube", "Còn có trong ứng dụng", "Liên hệ", "Chính sách quyền riêng tư"),
     "zh-Hans": ("模式", "视频", "在 YouTube 上观看", "应用里还有", "联系", "隐私政策"),
@@ -219,7 +220,7 @@ def store(lang):
     paras = [p.strip() for p in desc.split("\n\n")]
     head, rules, bullets, free = paras[0], paras[1], paras[2], paras[-1]
     items = [b.lstrip("• ").strip() for b in bullets.splitlines() if b.startswith("•")]
-    assert len(items) == 9, (lang, len(items))
+    assert len(items) == 10, (lang, len(items))
     return {"head": head, "rules": rules, "items": items, "free": free,
             "subtitle": open(os.path.join(d, "subtitle.txt")).read().strip(),
             "promo": open(os.path.join(d, "promotional_text.txt")).read().strip()}
@@ -281,13 +282,14 @@ def render(lang):
             cap += f'<small>{esc(loc[sub])}</small>'
         guide.append(f'<figure><div class="pic">{FIG[key]}</div><figcaption>{cap}</figcaption></figure>')
 
-    # 모드 — 스토어 설명의 데일리·레벨·그림·대결 줄(0·1·2·4번째)과 특별판 둘(앱 문구의 이름·규칙)
-    rows = [(items[i][0], items[i][1], "") for i in (0, 1, 2, 4)]
+    # 모드 — 스토어 설명의 데일리·레벨·그림·대결 줄(0·2·3·5번째)과 특별판 둘(앱 문구의 이름·규칙). 설명의 특별판 줄(1번째)은
+    # 아래 두 줄이 그림과 함께 맡으므로 쓰지 않는다
+    rows = [(items[i][0], items[i][1], "") for i in (0, 2, 3, 5)]
     rows += [(loc["friday.name"], loc["special.rule"], FIG["friday"]), (loc["wednesday.name"], loc["wednesday.rule"], FIG["wednesday"])]
     modes = "".join(f'<div class="row"><span class="no">{n:02d}</span><h3>{esc(h)}</h3><p>{esc(ltr_ranges(p, lang))}</p><span class="mini">{svg}</span></div>'
                     for n, (h, p, svg) in enumerate(rows, 1))
-    # 앱의 다른 것 — 작품·통계·공유·힌트 줄(3·6·7·8번째). 순위(5번째)는 Game Center 이야기라 웹에서는 뺀다
-    also = "".join(f'<li>{f"<b>{esc(h)}</b>" if h else ""}<span>{esc(p)}</span></li>' for h, p in (items[i] for i in (3, 6, 7, 8)))
+    # 앱의 다른 것 — 작품·통계·공유·힌트 줄(4·7·8·9번째). 순위(6번째)는 Game Center 이야기라 웹에서는 뺀다
+    also = "".join(f'<li>{f"<b>{esc(h)}</b>" if h else ""}<span>{esc(p)}</span></li>' for h, p in (items[i] for i in (4, 7, 8, 9)))
     langs = "".join(f'<b lang="{l}">{esc(NATIVE[l])}</b>' if l == lang else f'<a href="{page_path(l)}" lang="{l}" hreflang="{l}" data-lang="{l}">{esc(NATIVE[l])}</a>'
                     for l in LANGS)
 
