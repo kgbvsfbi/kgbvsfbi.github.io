@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["AB2FT8A56R.com.firstcom.tessera", "AB2FT8A56R.com.firstcom.tessera.debug"],
+        "components": [{ "/": "/tessera/special" }, { "/": "/tessera/special/*" }]
+      }
+    ]
+  }
+}
