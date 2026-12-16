@@ -1,0 +1,21 @@
+<!doctype html>
+<!--
+  특별판 링크(kgbvsfbi/firstComMono#3559) — 스토어 이벤트의 딥 링크 `/tessera/special/?kind=<특별판 key>`.
+  앱이 깔린 기기는 이 주소를 앱이 받는다(유니버설 링크·App Links — /.well-known/의 두 파일). 이 페이지는 앱이 없는 기기와
+  데스크톱만 본다: 공유 링크 페이지(tessera/get/)로 넘겨 기기별 스토어 이동·언어 페이지를 그대로 쓰고, 채널은 `event`다.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tessera — Daily Hex Logic</title>
+    <meta http-equiv="refresh" content="0; url=/tessera/get/?c=event" />
+    <script>
+      location.replace("/tessera/get/?c=event");
+    </script>
+  </head>
+  <body>
+    <a href="/tessera/get/?c=event">Tessera</a>
+  </body>
+</html>

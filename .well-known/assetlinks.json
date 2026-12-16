@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.firstcom.tessera",
+      "sha256_cert_fingerprints": ["6A:04:7C:0E:C3:AC:AD:31:EE:BA:1A:FC:6A:97:31:42:C9:30:92:FC:93:20:9E:C8:6F:74:1C:EC:E4:FC:2F:70"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.firstcom.tessera.debug",
+      "sha256_cert_fingerprints": ["C4:01:A9:D8:85:A8:87:DB:1B:AF:4D:19:E4:CD:E1:EF:A2:0B:E7:76:39:85:32:60:44:C6:74:67:95:0D:BC:44"]
+    }
+  }
+]

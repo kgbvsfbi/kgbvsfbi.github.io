@@ -1,7 +1,7 @@
 # kgbvsfbi.github.io
 
 FirstCom Studio의 공개 웹 루트 — 앱 페이지·개인정보 처리방침과 AdMob이 읽는 `app-ads.txt`.
-GitHub Pages(`main` 브랜치 `/`)로 `https://www.firstcomstudio.com/` 에 뜬다(`CNAME`). 옛 `https://kgbvsfbi.github.io/`는
+GitHub Pages(`main` 브랜치 `/`, Jekyll 없이)로 `https://www.firstcomstudio.com/` 에 뜬다(`CNAME`). 옛 `https://kgbvsfbi.github.io/`는
 새 주소로 301 전환된다 — 배포된 앱이 옛 주소를 쓰므로 커스텀 도메인 연결을 끊지 않는다. 정적 HTML이고 빌드 단계는
 없다. 뽑아 쓰는 파일은 그 스크립트(`brand/build.py`, `tessera/build.py`)를 고쳐 다시 뽑고, 뽑은 결과를 함께 커밋한다.
 
@@ -26,6 +26,9 @@ tessera/privacy.html    # Tessera 개인정보 처리방침 (privacy_url)
 tessera/get/index.html  # 공유 문장의 링크 — 영어 페이지, 기기별 스토어로 넘김 (kgbvsfbi/firstComMono#3148)
 tessera/get/<lang>/     # 같은 페이지의 언어별 판 — 카드 문구(OG)의 언어를 주소로 가른다, 목록은 앱 로케일 (#3176)
 tessera/get/get.js      # 위 페이지 전부의 스토어 이동(LIVE)과 브라우저 언어 페이지 이동, `?c=<채널>`을 스토어 추적 값으로 (#3150)
+tessera/special/        # 스토어 이벤트의 특별판 링크 — 앱이 없는 기기만 보고 tessera/get/?c=event로 넘긴다 (kgbvsfbi/firstComMono#3559)
+.well-known/            # 그 링크를 앱이 받게 하는 apple-app-site-association(iOS)·assetlinks.json(Android, 서명 키 지문)
+.nojekyll               # Pages의 Jekyll을 끈다 — 끄지 않으면 점 폴더(.well-known/)가 배포에서 빠진다
 ```
 
 URL은 `https://www.firstcomstudio.com/<app>/privacy.html`. 새 앱은 디렉터리 하나를 더하고 메인 Productions에 줄 하나를 더한다.
